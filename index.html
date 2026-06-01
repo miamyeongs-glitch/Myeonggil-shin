@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Myeonggil Shin — Project Manager Portfolio</title>
+  <meta name="description" content="Portfolio of Myeonggil Shin, a Berlin-based Junior Project Manager working across independent publishing, exhibitions, and community events." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0f0f0f;
+      --off-white: #f5f3ee;
+      --gray-mid: #888;
+      --gray-light: #ddd;
+
+      /* project colours */
+      --c1: #e8d5c4;   /* warm blush */
+      --c2: #c9d9c5;   /* sage green */
+      --c3: #d4c5e2;   /* soft lavender */
+      --c4: #f0d9a8;   /* butter yellow */
+      --c5: #c5d4e0;   /* steel blue */
+      --c6: #e8c5c5;   /* dusty rose */
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "DM Sans", "Helvetica Neue", sans-serif;
+      background: var(--off-white);
+      color: var(--black);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      mix-blend-mode: normal;
+      overflow: visible;
+    }
+
+    nav::before {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #b8d8f0 0%, #c8e4f8 40%, transparent 75%);
+      filter: blur(28px);
+      opacity: 0.75;
+      left: -10px;
+      top: -60px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .nav-name {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      color: var(--black);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    nav ul li a {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--black);
+      opacity: 0.6;
+      transition: opacity 0.15s;
+    }
+    nav ul li a:hover { opacity: 1; }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--black);
+    }
+
+    .hero-left {
+      padding: 140px 50px 60px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--black);
+      position: relative;
+      overflow: hidden;
+    }
+
+
+    .hero-title {
+      font-family: "Archivo Black", sans-serif;
+      font-size: clamp(36px, 5vw, 68px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: #5a5a5a;
+    }
+
+    .hero-bottom {
+      margin-top: 60px;
+    }
+
+    .hero-status {
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--gray-light);
+    }
+
+    .hero-nav-list {
+      list-style: none;
+    }
+
+    .hero-nav-list li {
+      border-bottom: 1px dashed var(--gray-light);
+    }
+
+    .hero-nav-list li a {
+      display: block;
+      padding: 14px 0;
+      font-family: "Archivo Black", sans-serif;
+      font-size: clamp(20px, 2.5vw, 32px);
+      text-decoration: none;
+      color: var(--black);
+      letter-spacing: -0.01em;
+      transition: padding-left 0.2s ease;
+    }
+
+    .hero-nav-list li a:hover { padding-left: 12px; }
+
+    .hero-social {
+      margin-top: 24px;
+      font-size: 12px;
+      color: var(--gray-mid);
+      display: flex;
+      gap: 20px;
+    }
+    .hero-social a { color: var(--gray-mid); text-decoration: none; }
+    .hero-social a:hover { color: var(--black); }
+
+    .hero-right {
+      padding: 140px 40px 60px 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .hero-photo-wrap {
+      margin-bottom: 32px;
+      display: flex;
+      align-items: flex-end;
+      gap: 20px;
+    }
+
+    .hero-photo {
+      width: 140px;
+      height: 180px;
+      object-fit: cover;
+      object-position: center top;
+      flex-shrink: 0;
+      border: 1px solid var(--gray-light);
+    }
+
+    .hero-photo-caption {
+      font-size: 12px;
+      color: var(--gray-mid);
+      line-height: 1.5;
+    }
+
+    .hero-lead {
+      font-size: clamp(15px, 1.4vw, 18px);
+      line-height: 1.65;
+      color: #444;
+      margin-bottom: 24px;
+    }
+
+    .hero-skills {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .hero-skill-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px solid var(--gray-light);
+      font-size: 13px;
+      color: var(--black);
+    }
+    .hero-skill-item:last-child { border-bottom: 1px solid var(--gray-light); }
+
+    .skill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--black);
+      flex-shrink: 0;
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 28px 40px;
+      border-bottom: 1px solid var(--black);
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+    }
+
+    .section-count {
+      font-size: 11px;
+      color: var(--gray-mid);
+    }
+
+    /* ── PROJECTS — BAND LAYOUT ── */
+    #projects {
+      border-bottom: 1px solid var(--black);
+    }
+
+    .project-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--black);
+      min-height: 320px;
+      cursor: pointer;
+      transition: filter 0.15s;
+      text-decoration: none;
+      color: inherit;
+    }
+    .project-band:last-child { border-bottom: none; }
+    .project-band:hover .band-img { opacity: 0.85; }
+
+    .band-left {
+      padding: 48px 50px 48px 40px;
+      border-right: 1px solid var(--black);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .band-org {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #555;
+    }
+
+    .band-title {
+      font-family: "Archivo Black", sans-serif;
+      font-size: clamp(24px, 3vw, 46px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-top: 16px;
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .band-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 24px;
+    }
+
+    .band-role {
+      font-size: 12px;
+      color: #666;
+      letter-spacing: 0.04em;
+    }
+
+    .band-arrow {
+      font-size: 20px;
+      transition: transform 0.2s;
+    }
+    .project-band:hover .band-arrow { transform: translateX(6px); }
+
+    .band-right {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .band-img {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.35);
+      transition: opacity 0.2s;
+      font-family: "DM Sans", sans-serif;
+      overflow: hidden;
+    }
+
+    .band-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* project colours */
+    .project-band:nth-child(1) .band-left { background: var(--c1); }
+    .project-band:nth-child(1) .band-img  { background: color-mix(in srgb, var(--c1) 70%, #888); }
+    .project-band:nth-child(2) .band-left { background: var(--c2); }
+    .project-band:nth-child(2) .band-img  { background: color-mix(in srgb, var(--c2) 70%, #888); }
+    .project-band:nth-child(3) .band-left { background: var(--c3); }
+    .project-band:nth-child(3) .band-img  { background: color-mix(in srgb, var(--c3) 70%, #888); }
+    .project-band:nth-child(4) .band-left { background: var(--c4); }
+    .project-band:nth-child(4) .band-img  { background: color-mix(in srgb, var(--c4) 70%, #888); }
+    .project-band:nth-child(5) .band-left { background: var(--c5); }
+    .project-band:nth-child(5) .band-img  { background: color-mix(in srgb, var(--c5) 70%, #888); }
+    .project-band:nth-child(6) .band-left { background: var(--c6); }
+    .project-band:nth-child(6) .band-img  { background: color-mix(in srgb, var(--c6) 70%, #888); }
+
+    /* ── ABOUT ── */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--black);
+    }
+
+    .about-left {
+      padding: 60px 50px 60px 40px;
+      border-right: 1px solid var(--black);
+    }
+
+    .about-left h2 {
+      font-family: "Archivo Black", sans-serif;
+      font-size: clamp(26px, 3.2vw, 50px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 40px;
+    }
+
+    .about-left p {
+      font-size: 15px;
+      color: #444;
+      margin-bottom: 18px;
+      line-height: 1.7;
+    }
+
+    .about-right {
+      padding: 60px 40px 60px 50px;
+    }
+
+    .approach-item {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--gray-light);
+    }
+    .approach-item:first-child { padding-top: 0; border-top: none; }
+    .approach-item:last-child { border-bottom: none; }
+
+    .approach-item h3 {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 17px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .approach-item p { font-size: 14px; color: #555; }
+
+    /* ── EXPERIENCE ── */
+    #experience {
+      border-bottom: 1px solid var(--black);
+    }
+
+    .exp-row {
+      display: grid;
+      grid-template-columns: 200px 1fr 140px;
+      gap: 0;
+      padding: 30px 40px;
+      border-bottom: 1px solid var(--gray-light);
+      align-items: start;
+    }
+    .exp-row:last-child { border-bottom: none; }
+
+    .exp-date {
+      font-size: 12px;
+      color: var(--gray-mid);
+      padding-top: 2px;
+    }
+
+    .exp-title {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .exp-desc {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .exp-place {
+      font-size: 12px;
+      color: var(--gray-mid);
+      text-align: right;
+      padding-top: 2px;
+    }
+
+    /* ── SKILLS ── */
+    #skills {
+      border-bottom: 1px solid var(--black);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .skill-col {
+      padding: 48px 32px;
+      border-right: 1px solid var(--black);
+    }
+    .skill-col:last-child { border-right: none; }
+
+    .skill-col h3 {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--gray-light);
+    }
+
+    .skill-col ul { list-style: none; }
+    .skill-col ul li {
+      font-size: 14px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--gray-light);
+      color: #333;
+    }
+    .skill-col ul li:last-child { border-bottom: none; }
+
+    /* ── EDUCATION ── */
+    #education {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--black);
+    }
+
+    .edu-block {
+      padding: 48px 40px;
+      border-right: 1px solid var(--black);
+    }
+    .edu-block:last-child { border-right: none; }
+
+    .edu-block .edu-number {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 60px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--gray-light);
+      margin-bottom: 16px;
+    }
+
+    .edu-block h3 {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .edu-block p { font-size: 14px; color: #666; }
+
+    /* ── PROJECT DETAIL ── */
+    .project-detail {
+      border-bottom: 1px solid var(--black);
+    }
+
+    .detail-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 340px;
+      border-bottom: 1px solid var(--black);
+    }
+
+    .detail-hero-left {
+      padding: 60px 50px 60px 40px;
+      border-right: 1px solid var(--black);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .detail-back {
+      font-size: 12px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s;
+    }
+    .detail-back:hover { color: var(--black); }
+
+    .detail-hero h2 {
+      font-family: "Archivo Black", sans-serif;
+      font-size: clamp(24px, 3vw, 46px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .detail-meta { font-size: 13px; color: #666; margin-top: 8px; }
+
+    .detail-hero-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.35);
+      overflow: hidden;
+    }
+
+    .detail-hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .detail-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .detail-col {
+      padding: 48px 40px;
+      border-right: 1px solid var(--black);
+    }
+    .detail-col:last-child { border-right: none; }
+
+    .detail-col h3 {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--gray-light);
+    }
+
+    .detail-col p { font-size: 14px; color: #444; line-height: 1.7; margin-bottom: 12px; }
+    .detail-col p:last-child { margin-bottom: 0; }
+    .detail-col ul { font-size: 14px; color: #444; padding-left: 18px; }
+    .detail-col ul li { margin-bottom: 6px; }
+
+    .detail-gallery {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--black);
+    }
+
+    .gallery-box {
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.3);
+      border-right: 1px solid var(--black);
+      overflow: hidden;
+    }
+    .gallery-box:last-child { border-right: none; }
+    .gallery-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .festival-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--black);
+      border: 1px solid var(--black);
+    }
+
+    .festival-img {
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      background: var(--gray-bg, #eee);
+    }
+
+    .festival-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .festival-img:hover img { transform: scale(1.04); }
+
+    @media (max-width: 640px) {
+      .festival-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ── ZINE TRIANGLE OVERVIEW ── */
+    .zt-overview {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      border-bottom: 1px solid var(--black);
+      background: #0f0f0f;
+      color: #f5f3ee;
+    }
+
+    .zt-left {
+      padding: 52px 40px;
+      border-right: 1px solid #333;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .zt-kanji {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 72px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+      color: #f5f3ee;
+    }
+
+    .zt-romanized {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #888;
+    }
+
+    .zt-right {
+      padding: 52px 48px;
+    }
+
+    .zt-lead {
+      font-size: 18px;
+      line-height: 1.55;
+      color: #f5f3ee;
+      margin-bottom: 20px;
+      font-family: "DM Serif Display", serif;
+      font-style: italic;
+    }
+
+    .zt-right p {
+      font-size: 14px;
+      color: #aaa;
+      line-height: 1.75;
+      margin-bottom: 12px;
+    }
+
+    .zt-right p:last-child { margin-bottom: 0; }
+    .zt-right em { color: #f5f3ee; font-style: italic; }
+
+    @media (max-width: 768px) {
+      .zt-overview { grid-template-columns: 1fr; }
+      .zt-left { border-right: none; border-bottom: 1px solid #333; padding: 40px 24px; }
+      .zt-right { padding: 40px 24px; }
+      .zt-kanji { font-size: 56px; }
+    }
+
+    /* ── QUEA OVERVIEW ── */
+    .quea-overview {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      border-bottom: 1px solid var(--black);
+      background: var(--off-white);
+    }
+
+    .quea-left {
+      padding: 52px 40px;
+      border-right: 1px solid var(--black);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .quea-name {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 64px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--black);
+    }
+
+    .quea-sub {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+      line-height: 1.6;
+    }
+
+    .quea-ig {
+      font-size: 12px;
+      color: var(--gray-mid);
+      text-decoration: none;
+      border-bottom: 1px solid var(--gray-light);
+      padding-bottom: 2px;
+      align-self: flex-start;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .quea-ig:hover { color: var(--black); border-color: var(--black); }
+
+    .quea-right {
+      padding: 52px 48px;
+    }
+
+    .quea-lead {
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--black);
+      margin-bottom: 20px;
+      font-family: "DM Serif Display", serif;
+      font-style: italic;
+    }
+
+    .quea-right p {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.75;
+      margin-bottom: 12px;
+    }
+    .quea-right p:last-child { margin-bottom: 0; }
+
+    @media (max-width: 768px) {
+      .quea-overview { grid-template-columns: 1fr; }
+      .quea-left { border-right: none; border-bottom: 1px solid var(--black); padding: 40px 24px; }
+      .quea-right { padding: 40px 24px; }
+      .quea-name { font-size: 48px; }
+    }
+
+    /* detail hero bg per project */
+    #project-zine-01 .detail-hero-left   { background: var(--c1); }
+    #project-zine-01 .detail-hero-right  { background: color-mix(in srgb, var(--c1) 60%, #999); }
+    #project-zine-01 .gallery-box        { background: color-mix(in srgb, var(--c1) 40%, #ccc); }
+
+    #project-zine-02 .detail-hero-left   { background: var(--c2); }
+    #project-zine-02 .detail-hero-right  { background: color-mix(in srgb, var(--c2) 60%, #999); }
+    #project-zine-02 .gallery-box        { background: color-mix(in srgb, var(--c2) 40%, #ccc); }
+
+    #project-exhibition .detail-hero-left  { background: var(--c3); }
+    #project-exhibition .detail-hero-right { background: color-mix(in srgb, var(--c3) 60%, #999); }
+    #project-exhibition .gallery-box       { background: color-mix(in srgb, var(--c3) 40%, #ccc); }
+
+    #project-quea-01 .detail-hero-left   { background: var(--c4); }
+    #project-quea-01 .detail-hero-right  { background: color-mix(in srgb, var(--c4) 60%, #999); }
+    #project-quea-01 .gallery-box        { background: color-mix(in srgb, var(--c4) 40%, #ccc); }
+
+    #project-quea-02 .detail-hero-left   { background: var(--c5); }
+    #project-quea-02 .detail-hero-right  { background: color-mix(in srgb, var(--c5) 60%, #999); }
+    #project-quea-02 .gallery-box        { background: color-mix(in srgb, var(--c5) 40%, #ccc); }
+
+
+    /* ── CONTACT ── */
+    #contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--black);
+    }
+
+    .contact-left {
+      padding: 80px 50px 80px 40px;
+      border-right: 1px solid var(--black);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .contact-left h2 {
+      font-family: "Archivo Black", sans-serif;
+      font-size: clamp(32px, 4.5vw, 64px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .contact-left p {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.7;
+      margin-top: 32px;
+    }
+
+    .contact-right {
+      padding: 80px 40px 80px 50px;
+    }
+
+    .contact-item {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--gray-light);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .contact-item:first-child { padding-top: 0; }
+    .contact-item:last-child { border-bottom: none; }
+
+    .contact-item .c-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-mid);
+    }
+
+    .contact-item .c-value {
+      font-size: 17px;
+      color: var(--black);
+    }
+
+    .contact-item .c-value a {
+      color: var(--black);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      border-top: none;
+    }
+
+    footer p {
+      font-size: 12px;
+      color: var(--gray-mid);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      nav ul { gap: 16px; }
+      nav ul li a { font-size: 11px; }
+
+      #home { grid-template-columns: 1fr; }
+      .hero-left {
+        padding: 100px 24px 40px;
+        border-right: none;
+        border-bottom: 1px solid var(--black);
+      }
+      .hero-right { padding: 40px 24px; }
+
+      .project-band { grid-template-columns: 1fr; min-height: auto; }
+      .band-left { border-right: none; border-bottom: 1px solid var(--black); }
+      .band-right { height: 200px; }
+
+      #about { grid-template-columns: 1fr; }
+      .about-left { border-right: none; border-bottom: 1px solid var(--black); }
+
+      .exp-row { grid-template-columns: 1fr; gap: 4px; }
+      .exp-place { text-align: left; }
+
+      #skills { grid-template-columns: 1fr 1fr; }
+      .skill-col:nth-child(2) { border-right: none; }
+      .skill-col:nth-child(3) { border-top: 1px solid var(--black); }
+      .skill-col:nth-child(4) { border-top: 1px solid var(--black); border-right: none; }
+
+      #education { grid-template-columns: 1fr; }
+      .edu-block { border-right: none; border-bottom: 1px solid var(--black); }
+
+      .detail-hero { grid-template-columns: 1fr; }
+      .detail-hero-left { border-right: none; border-bottom: 1px solid var(--black); }
+      .detail-hero-right { height: 200px; }
+      .detail-body { grid-template-columns: 1fr; }
+      .detail-col { border-right: none; border-bottom: 1px solid var(--gray-light); }
+      .detail-gallery { grid-template-columns: 1fr; }
+      .gallery-box { border-right: none; border-bottom: 1px solid var(--black); }
+
+      #contact { grid-template-columns: 1fr; }
+      .contact-left { border-right: none; border-bottom: 1px solid var(--black); padding: 60px 24px; }
+      .contact-right { padding: 40px 24px; }
+
+      .section-header { padding: 20px 24px; }
+      footer { padding: 16px 24px; flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#home" class="nav-name">Myeonggil Shin</a>
+  <ul>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="home">
+  <div class="hero-left">
+    <div>
+      <h1 class="hero-title">
+        Myeonggil<br>
+        Shin <em>is a</em><br>
+        Project<br>
+        Manager<br>
+        <em>based in</em><br>
+        Berlin.
+      </h1>
+    </div>
+    <div class="hero-bottom">
+      <p class="hero-status">Currently: Zine Triangle &amp; QUEA</p>
+      <ul class="hero-nav-list">
+        <li><a href="#projects">Work</a></li>
+        <li><a href="#about">Me</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="hero-social">
+        <a href="https://www.linkedin.com/in/myeonggil-shin-b04a58255/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:miamyeong.s@gmail.com">Email</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-photo-wrap">
+      <img src="profile.jpg" alt="Myeonggil Shin" class="hero-photo" />
+      <p class="hero-photo-caption">Myeonggil Shin<br>Berlin-based<br>Project Manager</p>
+    </div>
+    <p class="hero-lead">I build projects from planning to public delivery — across magazines, exhibitions, book fairs, and community-led events.<br><br>With a background in Global History and hands-on experience in editorial production, stakeholder coordination, budgeting, and on-site operations, I work across independent collectives to turn ideas into well-executed public projects.</p>
+    <div class="hero-skills">
+      <div class="hero-skill-item"><span class="skill-dot"></span>Project planning &amp; timeline coordination</div>
+      <div class="hero-skill-item"><span class="skill-dot"></span>Editorial production &amp; publication workflow</div>
+      <div class="hero-skill-item"><span class="skill-dot"></span>Stakeholder &amp; partner communication</div>
+      <div class="hero-skill-item"><span class="skill-dot"></span>Budget tracking &amp; financial reconciliation</div>
+      <div class="hero-skill-item"><span class="skill-dot"></span>Event operations &amp; on-site management</div>
+      <div class="hero-skill-item"><span class="skill-dot"></span>Community engagement &amp; audience delivery</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SELECTED PROJECTS ── -->
+<div id="projects">
+  <div class="section-header">
+    <span class="section-label">Selected Projects</span>
+    <span class="section-count">05 projects</span>
+  </div>
+
+  <!-- Zine Triangle project overview -->
+  <div class="zt-overview">
+    <div class="zt-left">
+      <p class="zt-kanji">三角</p>
+      <p class="zt-romanized">Samgak · Sankaku · Sanjiao</p>
+    </div>
+    <div class="zt-right">
+      <p class="zt-lead">A Berlin-based collective of three — creating a new space by connecting lines that originate from where each of us is standing: a point, a perspective, an angle.</p>
+      <p>This zine project focuses on East Asia, using symbolic imagery to approach political and social issues in a non-direct manner. The <em>Five Phases</em> serve as the creative concept across five issues, each centred on one element.</p>
+      <p>We start with a triangle (三角), but expect more. More perspectives, more angles — until it becomes a pentagon, a hexagon, then one indistinct, complex, non-linear space. Three creators from three different places, grounded in where we stand today.</p>
+    </div>
+  </div>
+
+  <a class="project-band" href="#project-zine-01">
+    <div class="band-left">
+      <span class="band-org">Zine Triangle</span>
+      <div class="band-title">Wood/Blue/<br>East</div>
+      <div class="band-meta-row">
+        <span class="band-role">Project Manager &amp; Editor</span>
+        <span class="band-arrow">→</span>
+      </div>
+    </div>
+    <div class="band-right">
+      <div class="band-img"><img src="images/zine-triangle/first-issue/issue1.PNG" alt="Zine Triangle Issue 01 Cover" /></div>
+    </div>
+  </a>
+
+  <a class="project-band" href="#project-zine-02">
+    <div class="band-left">
+      <span class="band-org">Zine Triangle</span>
+      <div class="band-title">Zine Triangle —<br>Lunar New Year</div>
+      <div class="band-meta-row">
+        <span class="band-role">Project Manager &amp; Editor</span>
+        <span class="band-arrow">→</span>
+      </div>
+    </div>
+    <div class="band-right">
+      <div class="band-img"><img src="images/zine-triangle/second-issue/IMG_7210.jpg" alt="Zine Triangle Issue 02" /></div>
+    </div>
+  </a>
+
+  <a class="project-band" href="#project-exhibition">
+    <div class="band-left">
+      <span class="band-org">Zine Triangle</span>
+      <div class="band-title">triangulieren —<br>Drei Standpunkte,<br>viele Winkel</div>
+      <div class="band-meta-row">
+        <span class="band-role">Exhibition Project Manager</span>
+        <span class="band-arrow">→</span>
+      </div>
+    </div>
+    <div class="band-right">
+      <div class="band-img"><img src="images/zine-triangle/exhibition/IMG_7638.JPG" alt="Exhibition at Silberlaube" /></div>
+    </div>
+  </a>
+
+  <!-- QUEA collective overview -->
+  <div class="quea-overview">
+    <div class="quea-left">
+      <p class="quea-name">QUEA</p>
+      <p class="quea-sub">Queer East Asian<br>Collective · Berlin</p>
+      <a href="https://www.instagram.com/quea.berlin/" target="_blank" rel="noopener" class="quea-ig">@quea.berlin</a>
+    </div>
+    <div class="quea-right">
+      <p class="quea-lead">Creating space for Queer East Asians in Berlin — through community events that centre visibility, joy, and belonging.</p>
+      <p>QUEA is a small, non-profit collective organising cultural events for BIPoC queer communities in Berlin. Our work is rooted in the recognition that queer East Asians in the city lack dedicated spaces to connect — and that building community is itself a political and cultural act. We hold these spaces with awareness of the complexities within Asian diasporas, including the dynamics of representation and overrepresentation, approaching each event with care, humour, and intentionality.</p>
+    </div>
+  </div>
+
+  <a class="project-band" href="#project-quea-01">
+    <div class="band-left">
+      <span class="band-org">QUEA</span>
+      <div class="band-title">East Asian<br>Queer Bar Night<br><em style="font-size:0.6em; opacity:0.6;">1st Edition</em></div>
+      <div class="band-meta-row">
+        <span class="band-role">Project Manager</span>
+        <span class="band-arrow">→</span>
+      </div>
+    </div>
+    <div class="band-right">
+      <div class="band-img"><img src="images/quea/events/event-01/IMG_7327.PNG" alt="East Asian Queer Bar Night poster" /></div>
+    </div>
+  </a>
+
+  <a class="project-band" href="#project-quea-02">
+    <div class="band-left">
+      <span class="band-org">QUEA</span>
+      <div class="band-title">Queer East Asian<br>Bar Night<br><em style="font-size:0.6em; opacity:0.6;">Karaoke Edition</em></div>
+      <div class="band-meta-row">
+        <span class="band-role">Project Manager</span>
+        <span class="band-arrow">→</span>
+      </div>
+    </div>
+    <div class="band-right">
+      <div class="band-img"><img src="images/quea/events/event-02/IMG_4061.JPG" alt="Queer East Asian Bar Night Karaoke poster" /></div>
+    </div>
+  </a>
+
+</div>
+
+<!-- ── ABOUT ── -->
+<div id="about">
+  <div class="section-header" style="grid-column: 1/-1; border-bottom: 1px solid var(--black);">
+    <span class="section-label">About</span>
+  </div>
+  <div class="about-left">
+    <h2>Building the structure behind public-facing work.</h2>
+    <p>I am a Berlin-based Junior Project Manager working across independent publishing, exhibitions, and community-led programming. My background in Global History informs how I approach research, context, and collaboration, while my practical experience has trained me to move projects through planning, coordination, and public delivery.</p>
+    <p>I am especially interested in projects that connect people, cultural production, and public engagement. Across editorial work, events, and organisational roles, I have worked with timelines, budgets, communications, partner relationships, and on-site operations to support projects from idea to execution.</p>
+    <p>My approach is relationship-driven and detail-oriented. I care about building structures that help collaborators work clearly, audiences engage meaningfully, and projects arrive in public with intention and care.</p>
+  </div>
+  <div class="about-right">
+    <div class="approach-item">
+      <h3>From concept to delivery</h3>
+      <p>I support projects across their full lifecycle, from early planning and coordination to public launch and post-event follow-up.</p>
+    </div>
+    <div class="approach-item">
+      <h3>Structure with flexibility</h3>
+      <p>I build timelines, workflows, and communication systems that keep projects moving while staying responsive to collaborators and context.</p>
+    </div>
+    <div class="approach-item">
+      <h3>People-centered coordination</h3>
+      <p>I enjoy working between teams, partners, and communities, helping align different expectations into a shared process.</p>
+    </div>
+    <div class="approach-item">
+      <h3>Care for detail</h3>
+      <p>Whether in editorial production, budgeting, or event operations, I focus on the practical details that allow a project to be delivered well.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── EXPERIENCE ── -->
+<div id="experience">
+  <div class="section-header">
+    <span class="section-label">Experience</span>
+    <span class="section-count">08 roles</span>
+  </div>
+
+  <div class="exp-row">
+    <div class="exp-date">Jan 2025 – Present</div>
+    <div>
+      <div class="exp-title">Project Manager / Editor — Zine Triangle</div>
+      <div class="exp-desc">Co-led production and publication of offline magazine editions, managed timelines and cross-team coordination, initiated collaborative events with independent bookstores, supported a public exhibition in partnership with Kulturwerk Berlin, and led communications for visibility and audience growth.</div>
+    </div>
+    <div class="exp-place">Berlin</div>
+  </div>
+
+  <div class="exp-row">
+    <div class="exp-date">Feb 2025 – Present</div>
+    <div>
+      <div class="exp-title">Project Manager — QUEA</div>
+      <div class="exp-desc">Led the end-to-end planning and execution of community events, including budgeting, marketing, stakeholder communication, and on-site operations, contributing to large-scale offline programs with strong audience engagement.</div>
+    </div>
+    <div class="exp-place">Berlin</div>
+  </div>
+
+  <div class="exp-row">
+    <div class="exp-date">Apr – May 2025</div>
+    <div>
+      <div class="exp-title">Overseas Voting Registration / Management — Embassy of the Republic of Korea</div>
+      <div class="exp-desc">Supported overseas election administration through database management, voter communication, and on-site organisation, demonstrating operational reliability in a formal institutional setting.</div>
+    </div>
+    <div class="exp-place">Berlin</div>
+  </div>
+
+  <div class="exp-row">
+    <div class="exp-date">Aug 2023 – Sep 2025</div>
+    <div>
+      <div class="exp-title">Workshop Facilitator — Byulmuri Festival</div>
+      <div class="exp-desc">Assisted with organising processes and on-site workshops, facilitated sessions within BIPOC and queer community contexts, and hosted programming on stage.</div>
+    </div>
+    <div class="exp-place">Berlin</div>
+  </div>
+
+  <div class="exp-row">
+    <div class="exp-date">Jun 2023 – Jun 2024</div>
+    <div>
+      <div class="exp-title">Organisation Team — MA Global History Student Conference</div>
+      <div class="exp-desc">Contributed to conference organisation and academic event support, strengthening experience in coordination, planning, and collaborative project delivery in an international academic context.</div>
+    </div>
+    <div class="exp-place">Berlin</div>
+  </div>
+
+  <div class="exp-row">
+    <div class="exp-date">Jun – Aug 2022</div>
+    <div>
+      <div class="exp-title">Temporary Associate — Kino Lights</div>
+      <div class="exp-desc">Contributed to database configuration and mapping, while assisting with issue-solving insights and planning-related support.</div>
+    </div>
+    <div class="exp-place">Seoul</div>
+  </div>
+
+  <div class="exp-row">
+    <div class="exp-date">Sep – Dec 2021</div>
+    <div>
+      <div class="exp-title">Intern — Seoul Auction</div>
+      <div class="exp-desc">Worked in the Contemporary Art Team of the Auction Department, supporting auction result data composition, sales analysis, gallery communication, and sales assistance.</div>
+    </div>
+    <div class="exp-place">Seoul</div>
+  </div>
+
+  <div class="exp-row">
+    <div class="exp-date">Mar – Jun 2021</div>
+    <div>
+      <div class="exp-title">Columnist — Art Insight</div>
+      <div class="exp-desc">Edited and wrote weekly columns on Korean and East Asian culture, art, and history, while supporting marketing content creation.</div>
+    </div>
+    <div class="exp-place">Seoul</div>
+  </div>
+</div>
+
+<!-- ── SKILLS ── -->
+<div id="skills">
+  <div class="section-header" style="grid-column: 1/-1; border-bottom: 1px solid var(--black);">
+    <span class="section-label">Skills</span>
+  </div>
+  <div class="skill-col">
+    <h3>Project Management</h3>
+    <ul>
+      <li>Project planning</li>
+      <li>Timeline coordination</li>
+      <li>Workflow organisation</li>
+      <li>Stakeholder communication</li>
+      <li>On-site operations</li>
+    </ul>
+  </div>
+  <div class="skill-col">
+    <h3>Editorial &amp; Cultural</h3>
+    <ul>
+      <li>Editorial coordination</li>
+      <li>Publication process support</li>
+      <li>Exhibition coordination</li>
+      <li>Program production</li>
+      <li>Community-facing communication</li>
+    </ul>
+  </div>
+  <div class="skill-col">
+    <h3>Operations &amp; Admin</h3>
+    <ul>
+      <li>Budget tracking</li>
+      <li>Financial reconciliation</li>
+      <li>Data management</li>
+      <li>Administrative support</li>
+      <li>Documentation</li>
+    </ul>
+  </div>
+  <div class="skill-col">
+    <h3>Languages</h3>
+    <ul>
+      <li>Korean</li>
+      <li>English</li>
+      <li>German</li>
+      <li>Japanese</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ── EDUCATION ── -->
+<div id="education">
+  <div class="section-header" style="grid-column: 1/-1; border-bottom: 1px solid var(--black);">
+    <span class="section-label">Education</span>
+  </div>
+  <div class="edu-block">
+    <div class="edu-number">01</div>
+    <h3>Humboldt-Universität zu Berlin</h3>
+    <p>Master of Arts (MA)</p>
+  </div>
+  <div class="edu-block">
+    <div class="edu-number">02</div>
+    <h3>Korea University</h3>
+    <p>Bachelor of Arts</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PROJECT DETAIL PAGES
+     ══════════════════════════════════════ -->
+
+<!-- PROJECT: Zine Issue 01 -->
+<div class="project-detail" id="project-zine-01">
+  <div class="section-header">
+    <a href="#projects" class="detail-back">← All Projects</a>
+    <span class="section-label">01 / 06</span>
+  </div>
+  <div class="detail-hero">
+    <div class="detail-hero-left">
+      <p class="band-org">Zine Triangle · <a href="https://www.instagram.com/triangle_eastasia/" target="_blank" rel="noopener" style="color:inherit; text-decoration:none; opacity:0.6;">@triangle_eastasia</a></p>
+      <div>
+        <h2>Wood/Blue/East</h2>
+        <p class="detail-meta">Project Manager &amp; Editor · 2025</p>
+        <p class="detail-meta" style="margin-top:8px; font-size:12px; color:#aaa;">Cover design by <strong style="color:#555;">You Wu</strong></p>
+      </div>
+    </div>
+    <div class="detail-hero-right"><img src="images/zine-triangle/first-issue/issue1.PNG" alt="Wood/Blue/East Cover" /></div>
+  </div>
+  <div class="detail-body">
+    <div class="detail-col">
+      <h3>Overview</h3>
+      <p>Co-managed the production and publication of an independent magazine issue, overseeing timeline coordination, editorial workflow, cross-team communication, and public-facing delivery.</p>
+      <h3>Context</h3>
+      <p>The first issue centres on <em>Wood / East / Blue</em> — one element from the Five Phases framework that structures the series across five issues. Through this lens, the issue explores local identity, social well-being, and colonial politics, reflecting on the connections and disconnections within East Asia. Rather than engaging in direct political discourse, the work invites readers to consider the internal ruptures and resonances between different communities, cultures, and histories in the region.</p>
+      <h3>Output</h3>
+      <p>A published magazine issue supported by an organised editorial process, collaborative production structure, and audience-facing presentation.</p>
+      <h3>Reflection</h3>
+      <p>This project strengthened my interest in building the structure behind cultural production — especially where coordination, editorial process, and public presentation intersect.</p>
+    </div>
+    <div class="detail-col">
+      <h3>My Role</h3>
+      <ul>
+        <li>Project coordination</li>
+        <li>Editorial workflow support</li>
+        <li>Timeline management</li>
+        <li>Cross-team communication</li>
+        <li>Public-facing delivery support</li>
+      </ul>
+      <h3>What I Managed</h3>
+      <p>I helped coordinate the production process, align collaborators around deadlines, support communication across the team, and contribute to the publication's delivery as a public-facing output.</p>
+    </div>
+    <div class="detail-gallery">
+      <div class="gallery-box"><img src="images/zine-triangle/first-issue/1.PNG" alt="Issue 01 printed copies" /></div>
+      <div class="gallery-box"><img src="images/zine-triangle/first-issue/2.PNG" alt="Issue 01 spread" /></div>
+    </div>
+
+    <!-- Book Festivals sub-section -->
+    <div class="detail-col" style="grid-column: 1 / -1; border-top: 1px solid var(--black); padding-top: 40px;">
+      <h3>Book Festivals</h3>
+      <p style="margin-bottom: 24px;">Wood/Blue/East was presented at Flyleaf Book &amp; Zine Festival (Berlin) and Outland (London).</p>
+      <div class="festival-grid">
+        <div class="festival-img"><img src="images/zine-triangle/book-festivals/flyleaf-berlin/IMG_3066 4.JPG" alt="Flyleaf Berlin — reading the zine" /></div>
+        <div class="festival-img"><img src="images/zine-triangle/book-festivals/flyleaf-berlin/IMG_3080.JPG" alt="Flyleaf Berlin — visitors" /></div>
+        <div class="festival-img"><img src="images/zine-triangle/book-festivals/flyleaf-berlin/IMG_3021.jpg" alt="Flyleaf Berlin — festival sign" /></div>
+        <div class="festival-img"><img src="images/zine-triangle/book-festivals/outland-london/IMG_9102.PNG" alt="Outland London" /></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT: Zine Issue 02 -->
+<div class="project-detail" id="project-zine-02">
+  <div class="section-header">
+    <a href="#projects" class="detail-back">← All Projects</a>
+    <span class="section-label">02 / 06</span>
+  </div>
+  <div class="detail-hero">
+    <div class="detail-hero-left">
+      <p class="band-org">Zine Triangle · <a href="https://www.instagram.com/triangle_eastasia/" target="_blank" rel="noopener" style="color:inherit; text-decoration:none; opacity:0.6;">@triangle_eastasia</a></p>
+      <div>
+        <h2>Zine Triangle — Lunar New Year</h2>
+        <p class="detail-meta">Project Manager &amp; Editor · February 2026</p>
+      </div>
+    </div>
+    <div class="detail-hero-right"><img src="images/zine-triangle/second-issue/IMG_7210.jpg" alt="Issue 02 spread" /></div>
+  </div>
+  <div class="detail-body">
+    <div class="detail-col">
+      <h3>Overview</h3>
+      <p>Supported the end-to-end development of a second magazine issue, with continued attention to project coordination, process management, and publication delivery.</p>
+      <h3>Context</h3>
+      <p>The second issue was built around Lunar New Year as a shared cultural moment — not as a uniform tradition, but as an occasion to celebrate the diversity within East Asia. Contributors from Korea, China, Hong Kong, and Taiwan brought their own perspectives and creative work, making this issue an intentionally collective and pluralistic publication. The project asked: what does it mean to celebrate together across different histories and positions?</p>
+      <h3>Output</h3>
+      <p>The issue was realised as a printed editorial outcome and presented as part of a broader independent publishing practice.</p>
+      <h3>Reflection</h3>
+      <p>Working on multiple publication cycles taught me how continuity, adaptation, and process care shape sustainable creative collaboration.</p>
+    </div>
+    <div class="detail-col">
+      <h3>My Role</h3>
+      <ul>
+        <li>Planning and scheduling</li>
+        <li>Editorial coordination</li>
+        <li>Production support</li>
+        <li>Communication across collaborators</li>
+        <li>Delivery management</li>
+      </ul>
+      <h3>What I Managed</h3>
+      <p>I supported the organisational structure of the issue by helping maintain clarity around responsibilities, timing, and progress across the project.</p>
+    </div>
+    <div class="detail-gallery">
+      <div class="gallery-box"><img src="images/zine-triangle/second-issue/IMG_7404.jpg" alt="Issue 02 launch" /></div>
+      <div class="gallery-box"><img src="images/zine-triangle/second-issue/IMG_7467.jpg" alt="Issue 02 event" /></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT: Exhibition -->
+<div class="project-detail" id="project-exhibition">
+  <div class="section-header">
+    <a href="#projects" class="detail-back">← All Projects</a>
+    <span class="section-label">03 / 06</span>
+  </div>
+  <div class="detail-hero">
+    <div class="detail-hero-left">
+      <p class="band-org">Zine Triangle · <a href="https://www.instagram.com/triangle_eastasia/" target="_blank" rel="noopener" style="color:inherit; text-decoration:none; opacity:0.6;">@triangle_eastasia</a></p>
+      <div>
+        <h2>triangulieren — Drei Standpunkte, viele Winkel</h2>
+        <p class="detail-meta">Exhibition Project Manager · February – September 2026 <span style="background:#0f0f0f; color:#f5f3ee; font-size:11px; padding:2px 8px; letter-spacing:0.06em;">Ongoing</span></p>
+      </div>
+    </div>
+    <div class="detail-hero-right"><img src="images/zine-triangle/exhibition/IMG_7630.JPG" alt="Exhibition at Silberlaube" style="object-position: 0% center;" /></div>
+  </div>
+  <div class="detail-body">
+    <div class="detail-col">
+      <h3>Overview</h3>
+      <p>Coordinated a public exhibition developed in collaboration with partners, supporting planning, stakeholder communication, promotional activities, and event delivery.</p>
+      <h3>Context</h3>
+      <p>Presented at Kunstraum Silberlaube, Berlin, with support from Berlin Kulturwerk. The exhibition brings together the three members of Zine Triangle — each coming from the MA Global History and MA Global East Asia programs at FU Berlin — into a shared physical space for the first time.</p>
+      <p>The work begins at a single point, a perspective, an angle — forming a triangle. From there, it explores connections: not to define or conclude, but to generate possibilities. The triangle is not fixed. It is in motion, expanding and transforming into something complex and non-linear. Visitors are invited to witness a dynamic constellation of angles — simultaneously method, artwork, and reflection.</p>
+      <h3>Output</h3>
+      <p>A public exhibition supported by collaborative planning, operational coordination, and audience-facing presentation.</p>
+      <h3>Reflection</h3>
+      <p>This project deepened my interest in how cultural work is shaped not only by ideas, but by the coordination structures that allow those ideas to exist in public.</p>
+    </div>
+    <div class="detail-col">
+      <h3>My Role</h3>
+      <ul>
+        <li>Stakeholder coordination</li>
+        <li>Partner communication</li>
+        <li>Promotion support</li>
+        <li>Event logistics</li>
+        <li>Public delivery support</li>
+      </ul>
+      <h3>What I Managed</h3>
+      <p>I helped organise communications between collaborators and partners, supported promotional activity, and contributed to ensuring that the exhibition was delivered clearly and smoothly.</p>
+    </div>
+    <div class="detail-gallery">
+      <div class="gallery-box"><img src="images/zine-triangle/exhibition/IMG_6773.jpg" alt="Exhibition installation — three works" /></div>
+      <div class="gallery-box"><img src="images/zine-triangle/exhibition/IMG_6768.jpg" alt="Exhibition installation — artwork detail" /></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT: QUEA 01 -->
+<div class="project-detail" id="project-quea-01">
+  <div class="section-header">
+    <a href="#projects" class="detail-back">← All Projects</a>
+    <span class="section-label">04 / 06</span>
+  </div>
+  <div class="detail-hero">
+    <div class="detail-hero-left">
+      <p class="band-org">QUEA · <a href="https://www.instagram.com/quea.berlin/" target="_blank" rel="noopener" style="color:inherit; text-decoration:none; opacity:0.6;">@quea.berlin</a></p>
+      <div>
+        <h2>East Asian Queer Bar Night — 1st Edition</h2>
+        <p class="detail-meta">Project Manager · April 2025 · Sonnenallee 100, CASINO, Berlin</p>
+      </div>
+    </div>
+    <div class="detail-hero-right"><img src="images/quea/events/event-01/IMG_7327.PNG" alt="East Asian Queer Bar Night poster" /></div>
+  </div>
+  <div class="detail-body">
+    <div class="detail-col">
+      <h3>Overview</h3>
+      <p>Planned and delivered a community-centered event designed for public participation and collective engagement, supporting the process from planning to on-site execution.</p>
+      <h3>Context</h3>
+      <p>East Asian Queer Bar Night was QUEA's first event — organised in response to a visible lack of spaces for Queer East Asians to connect in Berlin. Held on 19 April 2025 at Casino, Sonnenallee 100, the evening brought together community members for a night centred on visibility, solidarity, and celebration. The event included a live performance by artists Ikua and Ryu, and was promoted through an open community outreach campaign asking allies and networks to help spread the word. The goal was not just one event, but the beginning of an ongoing community.</p>
+      <h3>Output</h3>
+      <p>A public-facing community program shaped by collaborative coordination and attentive operations.</p>
+      <h3>Reflection</h3>
+      <p>Community events have reinforced for me that project management is not only about logistics, but also about creating the conditions for people to gather, connect, and participate.</p>
+    </div>
+    <div class="detail-col">
+      <h3>My Role</h3>
+      <ul>
+        <li>End-to-end planning</li>
+        <li>Budget management</li>
+        <li>Stakeholder communication</li>
+        <li>Operational support</li>
+        <li>On-site coordination</li>
+      </ul>
+      <h3>What I Managed</h3>
+      <p>I worked across scheduling, budget awareness, communication flow, and practical delivery to support a meaningful audience experience and clear event structure.</p>
+    </div>
+    <div class="detail-gallery">
+      <div class="gallery-box"><img src="images/quea/events/event-01/IMG_7514.jpg" alt="Event poster at venue" /></div>
+      <div class="gallery-box"><img src="images/quea/events/event-01/IMG_7516.jpg" alt="Venue interior" /></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT: QUEA 02 -->
+<div class="project-detail" id="project-quea-02">
+  <div class="section-header">
+    <a href="#projects" class="detail-back">← All Projects</a>
+    <span class="section-label">05 / 05</span>
+  </div>
+  <div class="detail-hero">
+    <div class="detail-hero-left">
+      <p class="band-org">QUEA · <a href="https://www.instagram.com/quea.berlin/" target="_blank" rel="noopener" style="color:inherit; text-decoration:none; opacity:0.6;">@quea.berlin</a></p>
+      <div>
+        <h2>Queer East Asian Bar Night — Karaoke Edition</h2>
+        <p class="detail-meta">Project Manager · November 2025 · Kamine &amp; Wein, Berlin</p>
+      </div>
+    </div>
+    <div class="detail-hero-right"><img src="images/quea/events/event-02/IMG_4061.JPG" alt="Karaoke Night poster" /></div>
+  </div>
+  <div class="detail-body">
+    <div class="detail-col">
+      <h3>Overview</h3>
+      <p>Developed through close coordination between organisers, partners, and audiences, with a focus on operational clarity, public communication, and smooth delivery.</p>
+      <h3>Context</h3>
+      <p>The second edition built on the warmth of the first bar night — which welcomed around 40–50 guests — and pushed the format further with a dedicated karaoke programme. Held on 8 November 2025 at Kamine &amp; Wein, a cosy community bar in Wedding, the evening centred on collective joy as the nights grew colder. The karaoke ran on a "keyword rule": guests could only sing songs containing a specific keyword, regardless of language — the goal being that feeling of recognition when someone in the room knows your song. Co-organised with Yun and hosted in English, the event remained rooted in QUEA's commitment to holding space for BIPoC queer East Asians in Berlin with awareness, humour, and care.</p>
+      <h3>Output</h3>
+      <p>A live event shaped by collaboration, audience awareness, and careful operational support.</p>
+      <h3>Reflection</h3>
+      <p>This project strengthened my ability to work between people, priorities, and practical constraints without losing sight of the event's public meaning.</p>
+    </div>
+    <div class="detail-col">
+      <h3>My Role</h3>
+      <ul>
+        <li>Program coordination</li>
+        <li>Communications support</li>
+        <li>Expense tracking</li>
+        <li>Partner liaison</li>
+        <li>Event-day management</li>
+      </ul>
+      <h3>What I Managed</h3>
+      <p>I helped hold together the practical systems behind the event, ensuring that planning decisions translated into a clear and well-supported public program.</p>
+    </div>
+    <div class="detail-gallery">
+      <div class="gallery-box"><img src="images/quea/events/event-02/IMG_4073.PNG" alt="Karaoke Night social media" /></div>
+      <div class="gallery-box"><img src="images/quea/events/event-02/karaoke edition entrance.png" alt="Karaoke edition entrance" /></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CONTACT ── -->
+<div id="contact">
+  <div class="section-header" style="grid-column: 1/-1; border-bottom: 1px solid var(--black);">
+    <span class="section-label">Contact</span>
+  </div>
+  <div class="contact-left">
+    <h2>Let's work<br><em style="font-style:italic; color:#666;">together.</em></h2>
+    <p>I am open to opportunities in project coordination, cultural production, editorial management, and community-based programming. If you would like to collaborate, commission a project, or discuss a role, feel free to get in touch.</p>
+  </div>
+  <div class="contact-right">
+    <div class="contact-item">
+      <span class="c-label">Email</span>
+      <span class="c-value"><a href="mailto:miamyeong.s@gmail.com">miamyeong.s@gmail.com</a></span>
+    </div>
+    <div class="contact-item">
+      <span class="c-label">Location</span>
+      <span class="c-value">Berlin, Germany</span>
+    </div>
+    <div class="contact-item">
+      <span class="c-label">LinkedIn</span>
+      <span class="c-value"><a href="https://www.linkedin.com/in/myeonggil-shin-b04a58255/" target="_blank" rel="noopener">linkedin.com/in/myeonggil-shin-b04a58255</a></span>
+    </div>
+    <div class="contact-item">
+      <span class="c-label">Zine Triangle</span>
+      <span class="c-value"><a href="https://www.instagram.com/triangle_eastasia/" target="_blank" rel="noopener">@triangle_eastasia</a></span>
+    </div>
+    <div class="contact-item">
+      <span class="c-label">QUEA</span>
+      <span class="c-value"><a href="https://www.instagram.com/quea.berlin/" target="_blank" rel="noopener">@quea.berlin</a></span>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>© 2025 Myeonggil Shin</p>
+  <p>Project Manager — Independent Publishing, Exhibitions &amp; Community Events · Berlin</p>
+</footer>
+
+</body>
+</html>
